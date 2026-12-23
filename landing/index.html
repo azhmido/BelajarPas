@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BelajarPas - Kenali Gaya Belajarmu</title>
+  <title>BelajarPas - Temukan Gaya Belajarmu</title>
   <meta
     name="description"
-    content="Kuis gaya belajar gratis 8 pertanyaan untuk siswa SMA dan mahasiswa. Ketahui apakah kamu Visual, Auditori, atau Kinestetik lengkap dengan 3 tips belajar."
+    content="Kuis gaya belajar gratis 8 pertanyaan untuk siswa SMA dan mahasiswa. Cobain 1 soal contoh langsung dan temukan apakah kamu Visual, Auditori, atau Kinestetik."
   />
 
-  <!-- Font judul konsisten dengan aplikasi kuis; teks isi tetap memakai font sistem -->
+  <!-- Google Fonts berkarakter khusus judul; teks isi memakai font sistem -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -25,20 +25,12 @@
   -->
 </head>
 <body>
-  <!-- Lapisan bentuk dekoratif bergerak pelan (ringan, hanya transform) -->
-  <div class="bg-decor" aria-hidden="true">
-    <span class="bg-blob bg-blob-1"></span>
-    <span class="bg-blob bg-blob-2"></span>
-    <span class="bg-blob bg-blob-3"></span>
-    <span class="bg-shape bg-shape-ring"></span>
-    <span class="bg-shape bg-shape-dot"></span>
-  </div>
-
-  <div class="page-shell">
+  <div class="notebook-shell">
+    <!-- Header ringkas seperti tab buku catatan -->
     <header class="site-header">
       <a href="/" class="brand js-quiz-link" aria-label="BelajarPas - mulai kuis">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
             <path d="m9 10 2 2 4-4" />
@@ -46,150 +38,150 @@
         </span>
         <span class="brand-name">BelajarPas</span>
       </a>
-      <span class="demo-badge">Gratis &bull; 2 Menit</span>
+      <span class="header-tag">Kuis gratis &bull; 2 menit</span>
     </header>
 
-    <main class="landing-main">
-      <!-- 1. Hero -->
-      <section id="hero" class="card hero-card" aria-labelledby="hero-title">
-        <span class="eyebrow-pill">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          Kuis Gaya Belajar
-        </span>
-        <h1 id="hero-title" class="hero-title">
-          Temukan cara belajar yang <span class="title-highlight">paling klik</span> buat otakmu
-        </h1>
-        <p class="hero-lead">
-          8 pertanyaan santai, sekitar 2 menit, langsung dapat persentase gaya belajar dan 3 tips praktis yang bisa dipakai hari ini.
-        </p>
-        <div class="actions">
-          <a href="/" class="btn btn-primary btn-hero btn-full js-quiz-link">
-            <span>Mulai kuis gratis</span>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14" />
-              <path d="m13 6 6 6-6 6" />
+    <main>
+      <!-- 1. HERO (Momen utama: judul stabilo + mini-pratinjau kuis interaktif) -->
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="doodle-tag" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
             </svg>
-          </a>
+            <span>Untuk siswa SMA &amp; mahasiswa</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Temukan cara belajar yang
+            <span class="stabilo stabilo-orange">
+              <span class="stabilo-text">paling klik</span>
+            </span>
+            buat otakmu
+          </h1>
+
+          <p class="hero-lead">
+            Cuma 8 pertanyaan santai. Dalam 2 menit kamu tahu gaya belajar dominanmu lengkap dengan persentase dan 3 tips yang langsung bisa dipakai hari ini.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="/" class="btn btn-primary btn-lg js-quiz-link">
+              <span>Mulai kuis gratis</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+            <span class="cta-sub">Tanpa login &bull; Data tidak disimpan</span>
+          </div>
+
+          <!-- Panah coretan tangan dekoratif menuju mini-pratinjau kuis (muncul di desktop) -->
+          <svg class="doodle-arrow" viewBox="0 0 120 44" fill="none" aria-hidden="true">
+            <path d="M4 28C32 4 72 6 106 24" stroke="#181822" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6" />
+            <path d="M96 14l14 11-16 6" stroke="#181822" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </div>
-        <p class="hero-meta">Untuk siswa SMA &amp; mahasiswa &bull; Tanpa login</p>
-      </section>
 
-      <!-- 2. Masalah -->
-      <section id="masalah" class="card" aria-labelledby="masalah-title">
-        <span class="section-kicker">Pernah ngerasa gini?</span>
-        <h2 id="masalah-title" class="section-title">Sudah belajar berjam-jam, tapi materi tetap susah nempel</h2>
-        <p class="body-copy">
-          Bukan karena kamu kurang pintar atau kurang usaha. Cara belajar teman yang kelihatan ampuh belum tentu cocok buat cara otakmu menangkap informasi.
-        </p>
-        <ul class="problem-list">
-          <li>
-            <span class="problem-mark" aria-hidden="true">!</span>
-            <span>Sudah baca catatan berkali-kali, tapi pas ujian tetap blank.</span>
-          </li>
-          <li>
-            <span class="problem-mark" aria-hidden="true">!</span>
-            <span>Cepat bosan dan terdistraksi karena metode belajarnya nggak cocok.</span>
-          </li>
-        </ul>
-      </section>
+        <!-- Mini-pratinjau kuis interaktif -->
+        <aside class="mini-quiz-sheet" aria-labelledby="mini-quiz-title">
+          <span class="tape tape-top" aria-hidden="true"></span>
+          <div class="mini-quiz-head">
+            <span class="mini-badge">Cobain 1 soal dulu</span>
+            <span class="mini-step">Contoh 1/8</span>
+          </div>
+          <h2 id="mini-quiz-title" class="mini-question">
+            Saat dapat materi baru yang cukup rumit, biasanya kamu paling cepat paham kalau...
+          </h2>
 
-      <!-- 3. Tiga Manfaat -->
-      <section id="manfaat" class="card" aria-labelledby="manfaat-title">
-        <span class="section-kicker">Yang kamu dapat</span>
-        <h2 id="manfaat-title" class="section-title">Belajar lebih tepat sasaran, bukan cuma lebih lama</h2>
-        <ul class="benefit-list">
-          <li class="benefit-item">
-            <span class="benefit-icon benefit-visual" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18" />
-                <path d="M7 16v-5" />
-                <path d="M12 16V8" />
-                <path d="M17 16v-3" />
+          <div class="mini-options" role="group" aria-label="Pilihan soal contoh">
+            <button type="button" class="mini-opt" data-style="visual" aria-pressed="false">
+              <span class="mini-opt-icon opt-visual" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </span>
+              <span class="mini-opt-text">Melihat diagram, gambar, atau mind map</span>
+            </button>
+
+            <button type="button" class="mini-opt" data-style="auditori" aria-pressed="false">
+              <span class="mini-opt-icon opt-auditori" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12v0" />
+                  <path d="M7 8v8" />
+                  <path d="M11 4v16" />
+                  <path d="M15 7v10" />
+                  <path d="M19 10v4" />
+                </svg>
+              </span>
+              <span class="mini-opt-text">Mendengar penjelasan guru atau diskusi</span>
+            </button>
+
+            <button type="button" class="mini-opt" data-style="kinestetik" aria-pressed="false">
+              <span class="mini-opt-icon opt-kinestetik" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 11V6a2 2 0 0 0-4 0v4" />
+                  <path d="M14 10V4a2 2 0 0 0-4 0v6" />
+                  <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+                </svg>
+              </span>
+              <span class="mini-opt-text">Langsung praktik atau coba latihan soal</span>
+            </button>
+          </div>
+
+          <!-- Reaksi singkat muncul setelah pengunjung memilih satu opsi -->
+          <div id="mini-reaction" class="mini-reaction" hidden aria-live="polite">
+            <p id="mini-reaction-title" class="mini-reaction-title"></p>
+            <p id="mini-reaction-copy" class="mini-reaction-copy"></p>
+            <a href="/" class="btn btn-dark btn-sm js-quiz-link">
+              <span>Lanjut ke kuis lengkap</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
               </svg>
-            </span>
-            <div>
-              <h3 class="item-title">Tahu gaya belajar dominanmu</h3>
-              <p class="item-desc">Visual, auditori, atau kinestetik, lengkap dengan persentase ketiganya.</p>
-            </div>
-          </li>
-          <li class="benefit-item">
-            <span class="benefit-icon benefit-auditori" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 18h6" />
-                <path d="M10 22h4" />
-                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2Z" />
-              </svg>
-            </span>
-            <div>
-              <h3 class="item-title">3 tips yang langsung bisa dipakai</h3>
-              <p class="item-desc">Saran praktis yang bisa kamu terapkan hari itu juga saat nugas atau belajar ujian.</p>
-            </div>
-          </li>
-          <li class="benefit-item">
-            <span class="benefit-icon benefit-kinestetik" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </svg>
-            </span>
-            <div>
-              <h3 class="item-title">Lebih fokus dan hemat waktu</h3>
-              <p class="item-desc">Waktu belajarmu nggak terbuang untuk metode yang kurang pas denganmu.</p>
-            </div>
-          </li>
-        </ul>
+            </a>
+          </div>
+        </aside>
       </section>
 
-      <!-- 4. Cara Kerja (3 Langkah) -->
-      <section id="cara-kerja" class="card" aria-labelledby="cara-kerja-title">
-        <span class="section-kicker">Cara kerja</span>
-        <h2 id="cara-kerja-title" class="section-title">Cuma 3 langkah simpel</h2>
-        <ol class="steps-list">
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">1</span>
-            <div>
-              <h3 class="item-title">Jawab 8 pertanyaan</h3>
-              <p class="item-desc">Pilih opsi yang paling menggambarkan kebiasaan belajarmu sehari-hari.</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">2</span>
-            <div>
-              <h3 class="item-title">Isi nama dan email</h3>
-              <p class="item-desc">Dipakai untuk sapaan di halaman hasil (demo ini tidak menyimpan data).</p>
-            </div>
-          </li>
-          <li class="step-item">
-            <span class="step-number" aria-hidden="true">3</span>
-            <div>
-              <h3 class="item-title">Lihat hasil dan tipsmu</h3>
-              <p class="item-desc">Cek persentase ketiga gaya belajar dan langsung coba 3 tips praktisnya.</p>
-            </div>
-          </li>
-        </ol>
+      <!-- 2. MASALAH (Satu kalimat kuat, bukan paragraf panjang) -->
+      <section id="masalah" class="problem-band" aria-labelledby="masalah-title">
+        <svg class="doodle-scribble" viewBox="0 0 64 20" fill="none" aria-hidden="true">
+          <path d="M2 14C14 4 22 18 32 10C42 2 50 18 62 8" stroke="#EA580C" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <h2 id="masalah-title" class="problem-quote">
+          &ldquo;Sudah belajar berjam-jam tapi pas ujian tetap blank &mdash; bukan salah otakmu, cuma caranya belum cocok.&rdquo;
+        </h2>
       </section>
 
-      <!-- 5. Kartu Tiga Gaya Belajar -->
-      <section id="gaya-belajar" class="card" aria-labelledby="gaya-title">
-        <span class="section-kicker">Kenalan sekilas</span>
-        <h2 id="gaya-title" class="section-title">Kira-kira kamu masuk yang mana?</h2>
-        <div class="style-grid" aria-label="Tiga gaya belajar">
-          <article class="style-card card-visual" tabindex="0">
-            <span class="style-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 3. TIGA GAYA BELAJAR (Scroll reveal #1) -->
+      <section id="tiga-gaya" class="styles-section reveal-section" aria-labelledby="styles-title">
+        <div class="section-heading">
+          <span class="heading-note">Kenalan dulu</span>
+          <h2 id="styles-title" class="section-title">
+            Tiga gaya belajar yang paling sering muncul
+          </h2>
+        </div>
+
+        <div class="styles-trio">
+          <article class="style-block block-visual" tabindex="0">
+            <span class="block-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z" />
                 <circle cx="12" cy="12" r="3" />
               </svg>
             </span>
-            <div class="style-content">
-              <h3 class="style-title">Visual</h3>
-              <p class="style-desc">Mudah paham lewat diagram, warna, tabel, dan mind map.</p>
-            </div>
+            <h3 class="block-title">Visual</h3>
+            <p class="block-desc">
+              Cepat nangkep lewat diagram, kode warna stabilo, tabel perbandingan, dan mind map.
+            </p>
+            <span class="block-chip">Si tukang coret rapi</span>
           </article>
 
-          <article class="style-card card-auditori" tabindex="0">
-            <span class="style-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <article class="style-block block-auditori" tabindex="0">
+            <span class="block-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 12v0" />
                 <path d="M7 8v8" />
                 <path d="M11 4v16" />
@@ -197,65 +189,130 @@
                 <path d="M19 10v4" />
               </svg>
             </span>
-            <div class="style-content">
-              <h3 class="style-title">Auditori</h3>
-              <p class="style-desc">Cepat menyerap materi lewat suara, diskusi, dan penjelasan lisan.</p>
-            </div>
+            <h3 class="block-title">Auditori</h3>
+            <p class="block-desc">
+              Lebih mudah ingat lewat suara, diskusi seru, podcast, dan menjelaskan ulang dengan suara sendiri.
+            </p>
+            <span class="block-chip">Si jago diskusi</span>
           </article>
 
-          <article class="style-card card-kinestetik" tabindex="0">
-            <span class="style-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <article class="style-block block-kinestetik" tabindex="0">
+            <span class="block-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M18 11V6a2 2 0 0 0-4 0v4" />
                 <path d="M14 10V4a2 2 0 0 0-4 0v6" />
                 <path d="M10 10.5V6a2 2 0 0 0-4 0v8" />
                 <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
               </svg>
             </span>
-            <div class="style-content">
-              <h3 class="style-title">Kinestetik</h3>
-              <p class="style-desc">Paling klik saat langsung praktik, simulasi, dan latihan soal.</p>
-            </div>
+            <h3 class="block-title">Kinestetik</h3>
+            <p class="block-desc">
+              Paling klik saat langsung praktik, bikin simulasi, ngerjain soal, dan belajar sambil aktif bergerak.
+            </p>
+            <span class="block-chip">Si gas langsung coba</span>
           </article>
         </div>
       </section>
 
-      <!-- 6. FAQ Singkat -->
-      <section id="faq" class="card" aria-labelledby="faq-title">
-        <span class="section-kicker">Pertanyaan umum</span>
-        <h2 id="faq-title" class="section-title">FAQ singkat</h2>
+      <!-- 4. CARA KERJA (3 langkah berurutan dengan garis penghubung, Scroll reveal #2) -->
+      <section id="cara-kerja" class="steps-section reveal-section" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <span class="heading-note">Alur singkat</span>
+          <h2 id="steps-title" class="section-title">Cuma 3 langkah, langsung keluar hasilnya</h2>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-step">
+            <span class="step-stamp stamp-visual" aria-hidden="true">01</span>
+            <div class="step-body">
+              <h3 class="step-title">Jawab 8 pertanyaan</h3>
+              <p class="step-desc">Santai aja, nggak ada jawaban benar atau salah. Cukup pilih yang paling mirip kebiasaanmu.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="step-stamp stamp-auditori" aria-hidden="true">02</span>
+            <div class="step-body">
+              <h3 class="step-title">Isi nama &amp; email</h3>
+              <p class="step-desc">Hanya untuk sapaan di layar hasil. Tenang, demo ini tidak menyimpan data apa pun.</p>
+            </div>
+          </li>
+          <li class="timeline-step">
+            <span class="step-stamp stamp-kinestetik" aria-hidden="true">03</span>
+            <div class="step-body">
+              <h3 class="step-title">Lihat persentase &amp; tips</h3>
+              <p class="step-desc">Tahu gaya dominanmu lengkap dengan 3 tips belajar yang langsung bisa dipakai hari ini.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 5. FAQ (Accordion halus) -->
+      <section id="faq" class="faq-section" aria-labelledby="faq-title">
+        <div class="section-heading">
+          <span class="heading-note">Masih penasaran?</span>
+          <h2 id="faq-title" class="section-title">Tanya jawab singkat</h2>
+        </div>
+
         <div class="faq-list">
-          <details class="faq-item">
-            <summary class="faq-question">Apakah kuis ini gratis?</summary>
-            <p class="faq-answer">
-              Ya, 100% gratis. Kamu bisa langsung ikut kuis dan mengulanginya kapan saja tanpa akun atau biaya.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Berapa lama waktu pengerjaannya?</summary>
-            <p class="faq-answer">
-              Sekitar 2 menit untuk menjawab 8 pertanyaan singkat, dan hasilnya langsung keluar begitu selesai.
-            </p>
-          </details>
-          <details class="faq-item">
-            <summary class="faq-question">Apakah datanya disimpan?</summary>
-            <p class="faq-answer">
-              Tidak. Ini adalah demo statis, jadi nama dan email yang kamu isi tidak disimpan ke database maupun dikirim ke mana pun.
-            </p>
-          </details>
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-h">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-1" id="faq-btn-1">
+                <span>Apakah kuis ini beneran gratis?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="faq-panel-inner">
+                <p>Iya, 100% gratis. Kamu nggak perlu bikin akun, login, atau bayar apa pun untuk ikut kuis dan melihat hasilnya.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-h">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-2" id="faq-btn-2">
+                <span>Berapa lama waktu ngerjainnya?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="faq-panel-inner">
+                <p>Sekitar 2 menit aja. Ada 8 pertanyaan pendek dengan 3 pilihan jawaban di tiap layar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <h3 class="faq-h">
+              <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-panel-3" id="faq-btn-3">
+                <span>Apakah nama dan email saya disimpan?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="faq-panel-inner">
+                <p>Tidak. Ini demo statis, jadi nama dan email tidak disimpan ke database maupun dikirim ke server mana pun.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 7. Ajakan Penutup -->
-      <section id="penutup" class="card closing-card" aria-labelledby="penutup-title">
-        <h2 id="penutup-title" class="section-title">Siap tahu cara belajar yang paling klik buat kamu?</h2>
-        <p class="body-copy">
-          Luangkan 2 menit sekarang. Gratis, ringan dibuka di HP, dan langsung dapat 3 tips praktis.
-        </p>
-        <div class="actions">
-          <a href="/" class="btn btn-primary btn-hero btn-full js-quiz-link">
+      <!-- 6. PENUTUP (Ajakan besar dengan satu tombol) -->
+      <section id="penutup" class="closing-section" aria-labelledby="closing-title">
+        <div class="closing-box">
+          <svg class="closing-spark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3l3.2 10.8L32 17l-10.8 3.2L18 31l-3.2-10.8L4 17l10.8-3.2Z" fill="#2563EB" stroke="#181822" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <h2 id="closing-title" class="closing-title">
+            Yuk cari tahu gaya belajarmu <span class="stabilo stabilo-blue"><span class="stabilo-text">sekarang</span></span>
+          </h2>
+          <p class="closing-lead">
+            Nggak sampai 2 menit, biar waktu belajarmu makin efektif dan nggak buang tenaga.
+          </p>
+          <a href="/" class="btn btn-primary btn-lg js-quiz-link">
             <span>Mulai kuis gratis</span>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
               <path d="m13 6 6 6-6 6" />
             </svg>
@@ -264,17 +321,16 @@
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer">
-      <p>BelajarPas &mdash; demo kuis gaya belajar statis tanpa penyimpanan data.</p>
+      <p><strong>BelajarPas</strong> &mdash; demo kuis gaya belajar statis tanpa penyimpanan data.</p>
     </footer>
   </div>
 
-  <!-- Bilah tombol menempel di bawah layar HP -->
+  <!-- Bilah tombol menempel di bawah layar pada HP -->
   <div id="sticky-cta" class="sticky-cta" aria-hidden="true">
     <a href="/" id="sticky-quiz-link" class="btn btn-primary btn-full js-quiz-link" tabindex="-1">
       <span>Mulai kuis gratis</span>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5 12h14" />
         <path d="m13 6 6 6-6 6" />
       </svg>
@@ -285,7 +341,7 @@
     (() => {
       "use strict";
 
-      // Teruskan semua parameter UTM dari URL landing page ke tautan tombol kuis (/).
+      // 1. Teruskan parameter UTM dari URL landing page ke semua tautan kuis (/).
       const search = window.location.search || "";
       if (search && typeof URLSearchParams === "function") {
         const incoming = new URLSearchParams(search);
@@ -295,7 +351,6 @@
             utm.append(key, value);
           }
         });
-
         const utmQuery = utm.toString();
         if (utmQuery) {
           document.querySelectorAll(".js-quiz-link").forEach((link) => {
@@ -304,27 +359,98 @@
         }
       }
 
-      // Tampilkan bilah CTA bawah di HP saat pengunjung sudah scroll melewati Hero.
+      // 2. Mini-pratinjau kuis interaktif di Hero.
+      const REACTIONS = {
+        visual: {
+          title: "Kamu condong Visual!",
+          copy: "Otakmu senang pola, diagram, dan warna. Yuk cek persentase lengkapmu di kuis 8 soal.",
+        },
+        auditori: {
+          title: "Kamu condong Auditori!",
+          copy: "Kamu gampang nangkep lewat suara dan diskusi. Penasaran skor lengkapmu? Lanjut yuk.",
+        },
+        kinestetik: {
+          title: "Kamu condong Kinestetik!",
+          copy: "Kamu paling cepat paham kalau langsung coba sendiri. Cek kombinasi gaya belajarmu sekarang.",
+        },
+      };
+
+      const miniOptions = document.querySelectorAll(".mini-opt");
+      const reactionBox = document.getElementById("mini-reaction");
+      const reactionTitle = document.getElementById("mini-reaction-title");
+      const reactionCopy = document.getElementById("mini-reaction-copy");
+
+      miniOptions.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const style = btn.getAttribute("data-style");
+          const data = REACTIONS[style];
+          if (!data || !reactionBox) return;
+
+          miniOptions.forEach((other) => {
+            const active = other === btn;
+            other.setAttribute("aria-pressed", String(active));
+            other.classList.toggle("is-picked", active);
+          });
+
+          reactionBox.setAttribute("data-style", style);
+          reactionTitle.textContent = data.title;
+          reactionCopy.textContent = data.copy;
+          reactionBox.hidden = false;
+        });
+      });
+
+      // 3. Accordion FAQ yang membuka dan menutup dengan halus.
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          if (!item) return;
+          const isOpen = item.getAttribute("data-open") === "true";
+          item.setAttribute("data-open", String(!isOpen));
+          trigger.setAttribute("aria-expanded", String(!isOpen));
+        });
+      });
+
+      // 4. Animasi muncul saat di-scroll hanya untuk 2 bagian penting.
+      const revealTargets = document.querySelectorAll(".reveal-section");
+      const prefersReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReduced || typeof IntersectionObserver !== "function") {
+        revealTargets.forEach((el) => el.classList.add("is-revealed"));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 }
+        );
+        revealTargets.forEach((el) => revealObserver.observe(el));
+      }
+
+      // 5. Sticky CTA bawah di HP saat pengunjung scroll melewati Hero.
       const hero = document.getElementById("hero");
       const stickyBar = document.getElementById("sticky-cta");
       const stickyLink = document.getElementById("sticky-quiz-link");
 
       if (hero && stickyBar && typeof IntersectionObserver === "function") {
-        const setVisible = (visible) => {
-          stickyBar.classList.toggle("is-visible", visible);
-          stickyBar.setAttribute("aria-hidden", String(!visible));
-          if (stickyLink) {
-            stickyLink.setAttribute("tabindex", visible ? "0" : "-1");
-          }
-        };
-
-        const observer = new IntersectionObserver(
+        const stickyObserver = new IntersectionObserver(
           (entries) => {
-            setVisible(!entries[0].isIntersecting);
+            const visible = !entries[0].isIntersecting;
+            stickyBar.classList.toggle("is-visible", visible);
+            stickyBar.setAttribute("aria-hidden", String(!visible));
+            if (stickyLink) {
+              stickyLink.setAttribute("tabindex", visible ? "0" : "-1");
+            }
           },
-          { threshold: 0.1 }
+          { threshold: 0.08 }
         );
-        observer.observe(hero);
+        stickyObserver.observe(hero);
       }
     })();
   </script>
