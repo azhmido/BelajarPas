@@ -132,12 +132,12 @@
     "Pilih teknik belajar yang paling cocok dengan jenis pelajaran yang sedang kamu hadapi.",
   ];
 
-  // Palet confetti per tema hasil.
+  // Palet confetti per tema hasil (selaras dengan tema buku catatan /landing/).
   const CONFETTI_PALETTES = {
-    visual: ["#2558d9", "#4f83ff", "#93c5fd", "#ffffff", "#fbbf24"],
-    auditori: ["#0b7d77", "#14b8a6", "#5eead4", "#ffffff", "#fbbf24"],
-    kinestetik: ["#cc520e", "#f97316", "#fdba74", "#ffffff", "#fde047"],
-    mixed: ["#5c3bc4", "#2558d9", "#0b7d77", "#cc520e", "#fbbf24"],
+    visual: ["#2563eb", "#60a5fa", "#d9e7ff", "#181822", "#ea580c"],
+    auditori: ["#7c3aed", "#a78bfa", "#ece2ff", "#181822", "#2563eb"],
+    kinestetik: ["#ea580c", "#fb923c", "#ffe0cc", "#181822", "#7c3aed"],
+    mixed: ["#2563eb", "#7c3aed", "#ea580c", "#181822", "#d9e7ff"],
   };
 
   const STYLE_ORDER = ["visual", "auditori", "kinestetik"];
